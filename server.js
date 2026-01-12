@@ -20,7 +20,9 @@ app.post('/api/v1/auth/logout', authMiddleware, authController.logout);
 app.get('/api/v1/profile', authMiddleware, (req, res) => {
     res.json({ message: 'Protected profile data', user: req.user });
 });
-
+app.get("/",(req,res)=>{
+    res.json({message : "Welcome"});
+})
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
